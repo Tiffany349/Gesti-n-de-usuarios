@@ -1,116 +1,150 @@
-# Descripción del desarrollo de la aplicación web
+# User Management System
 
-## 1. Introducción
+A web application for managing user information, featuring a React interface, REST API integration, MySQL database, and CRUD operations to create, view, update, and delete user records.
 
-Se inició el desarrollo de una aplicación web utilizando tecnologías modernas de desarrollo, con el objetivo de crear un sistema que permita registrar, consultar, actualizar y eliminar información de usuarios.
+## About the Project
 
-El proyecto está construido con una arquitectura cliente-servidor, utilizando **React** para el frontend, **Node.js y Express** para el backend, y **MySQL** como sistema de gestión de base de datos.
+This project is a full-stack web application built using a client-server architecture. It allows users to manage personal information through an interactive interface connected to a backend API and a MySQL database.
 
-## 2. Tecnologías utilizadas
+## Technologies Used
 
-Para el desarrollo se instalaron y configuraron las siguientes herramientas:
+- **React:** Frontend development.
+- **Vite:** Development server and build tool.
+- **JavaScript:** Application logic.
+- **Node.js:** Backend runtime environment.
+- **Express.js:** REST API development.
+- **MySQL:** Relational database management.
+- **Sequelize:** Object-Relational Mapping (ORM).
+- **XAMPP:** Local database environment.
+- **phpMyAdmin:** Database administration.
+- **Git & GitHub:** Version control.
 
-- **Visual Studio Code:** editor de código utilizado para desarrollar el proyecto.
-- **Node.js:** entorno de ejecución de JavaScript para el backend.
-- **npm:** administrador de paquetes.
-- **React:** biblioteca utilizada para construir la interfaz de usuario.
-- **Vite:** herramienta para crear y ejecutar el proyecto React.
-- **Express:** framework utilizado para desarrollar la API.
-- **MySQL:** sistema de gestión de bases de datos.
-- **XAMPP:** herramienta utilizada para administrar y ejecutar MySQL.
-- **phpMyAdmin:** interfaz para administrar la base de datos.
-- **Sequelize:** ORM utilizado para conectar el backend con MySQL.
-- **Git:** herramienta de control de versiones.
+## Project Structure
 
-## 3. Estructura del proyecto
+```text
+MiAplicacion/
+│
+├── frontend/
+│   └── React application
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   └── server files
+│
+└── mi_aplicacion.sql
+```
 
-Se creó una carpeta principal llamada `MiAplicacion`, organizada en dos partes:
+## Features
 
-- **frontend:** contiene la aplicación desarrollada con React y Vite.
-- **backend:** contiene el servidor desarrollado con Node.js y Express.
+- Register new users.
+- Display registered users in a table.
+- Edit existing user information.
+- Delete users with confirmation.
+- Validate required fields.
+- Validate email format.
+- Prevent duplicate email registrations.
+- Connect the frontend with the backend through HTTP requests.
 
-Dentro del backend se organizaron carpetas para configurar la conexión a la base de datos, definir los modelos, crear los controladores y establecer las rutas de la API.
+## Database
 
-## 4. Configuración de la base de datos
+The application uses a MySQL database named `mi_aplicacion`, with a `usuarios` table containing the following fields:
 
-Se instaló XAMPP y se habilitó el servicio MySQL. Posteriormente, mediante phpMyAdmin, se creó una base de datos llamada `mi_aplicacion`.
+| Field | Description |
+|---|---|
+| `id` | Unique user identifier |
+| `nombre` | User's full name |
+| `correo` | User's email address |
+| `edad` | User's age |
+| `createdAt` | Record creation date |
+| `updatedAt` | Last update date |
 
-Dentro de esta base de datos se creó la tabla `usuarios`, que contiene los siguientes campos:
+Sequelize manages the database connection and interaction.
 
-- `id`: identificador único y autoincremental.
-- `nombre`: nombre del usuario.
-- `correo`: correo electrónico del usuario, con restricción de unicidad.
-- `edad`: edad del usuario.
-- `createdAt`: fecha de creación del registro.
-- `updatedAt`: fecha de la última actualización.
+## REST API Endpoints
 
-También se configuró la conexión entre Node.js y MySQL mediante Sequelize y variables de entorno almacenadas en el archivo `.env`.
-
-## 5. Desarrollo del backend
-
-Se configuró un servidor utilizando Node.js y Express, preparado para recibir solicitudes HTTP y comunicarse con la base de datos.
-
-Se implementaron las siguientes funcionalidades:
-
-- Conexión con la base de datos MySQL.
-- Configuración de CORS para permitir la comunicación con el frontend.
-- Configuración de Express para recibir datos en formato JSON.
-- Creación de rutas para administrar usuarios.
-- Implementación de controladores para ejecutar las operaciones sobre los registros.
-
-Se desarrolló una API REST con las siguientes operaciones:
-
-| Método HTTP | Ruta | Funcionalidad |
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/usuarios` | Consultar todos los usuarios. |
-| POST | `/api/usuarios` | Registrar un nuevo usuario. |
-| PUT | `/api/usuarios/:id` | Actualizar un usuario existente. |
-| DELETE | `/api/usuarios/:id` | Eliminar un usuario. |
+| GET | `/api/usuarios` | Retrieve all users |
+| POST | `/api/usuarios` | Create a new user |
+| PUT | `/api/usuarios/:id` | Update an existing user |
+| DELETE | `/api/usuarios/:id` | Delete a user |
 
-Además, se crearon rutas para comprobar que el servidor y la API funcionan correctamente.
+## Installation and Setup
 
-## 6. Desarrollo del frontend
+### Prerequisites
 
-Se creó una interfaz gráfica utilizando React y JSX, con estilos CSS para mejorar su presentación.
+Make sure you have installed:
 
-La aplicación cuenta con un formulario que permite ingresar los siguientes datos:
+- Node.js and npm
+- MySQL (XAMPP recommended)
+- Git
 
-- Nombre.
-- Correo electrónico.
-- Edad.
+### 1. Clone the repository
 
-También se desarrolló una tabla para mostrar los usuarios registrados en la base de datos.
+```bash
+git clone https://github.com/Tiffany349/Gesti-n-de-usuarios.git
+cd Gesti-n-de-usuarios
+```
 
-Se implementó la comunicación entre React y el backend mediante solicitudes `fetch`, permitiendo que la información se envíe y se consulte desde la API.
+### 2. Set up the database
 
-## 7. Implementación del CRUD
+1. Start Apache and MySQL in XAMPP.
+2. Open phpMyAdmin at `http://localhost/phpmyadmin`.
+3. Import the `mi_aplicacion.sql` file.
+4. Make sure the database is named `mi_aplicacion`.
 
-Se incorporaron las cuatro operaciones principales para administrar la información de los usuarios:
+### 3. Configure and run the backend
 
-**Crear:** permite registrar nuevos usuarios mediante un formulario.
+```bash
+cd backend
+npm install
+```
 
-**Leer:** permite consultar y visualizar los usuarios almacenados en MySQL.
+Create a `.env` file inside the backend folder:
 
-**Actualizar:** permite seleccionar un usuario, cargar sus datos en el formulario y modificar su información.
+```env
+DB_NAME=mi_aplicacion
+DB_USER=root
+DB_PASSWORD=
+DB_HOST=localhost
+DB_PORT=3306
+PORT=3000
+```
 
-**Eliminar:** permite borrar un usuario seleccionado, solicitando confirmación antes de ejecutar la operación.
+Start the backend:
 
-Estas funcionalidades conforman el CRUD (Create, Read, Update, Delete), que representa la base de un sistema de gestión de información.
+```bash
+npm run dev
+```
 
-## 8. Seguridad y validaciones básicas
+### 4. Configure and run the frontend
 
-Se configuraron validaciones para evitar registros incompletos o incorrectos. Por ejemplo, se establecieron restricciones para los campos obligatorios, el formato del correo electrónico y el rango permitido para la edad.
+Open a second terminal:
 
-También se manejaron respuestas de error cuando se intenta registrar un correo que ya existe o cuando se busca actualizar o eliminar un usuario que no se encuentra en la base de datos.
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-## 9. Estado actual del proyecto
+Open the local URL provided by Vite, usually:
 
-Hasta esta etapa se ha configurado el entorno de desarrollo, creado la base de datos, establecido la conexión entre el backend y MySQL, desarrollado la API REST y construido una interfaz web que permite administrar usuarios mediante las operaciones CRUD.
+`http://localhost:5173`
 
-La aplicación cuenta con una estructura organizada que permitirá incorporar nuevas funcionalidades y ampliar el sistema en las siguientes etapas.
+## Project Architecture
 
-## 10. Conclusión
+The application follows a client-server architecture:
 
-El desarrollo realizado representa la primera etapa de construcción de una aplicación web completa utilizando JavaScript. Se logró integrar React, Node.js, Express y MySQL, estableciendo la comunicación entre la interfaz gráfica, el servidor y la base de datos.
+- **Frontend:** React handles the user interface and interactions.
+- **Backend:** Node.js and Express process HTTP requests and manage application logic.
+- **Database:** MySQL stores user information.
+- **ORM:** Sequelize facilitates communication between the backend and the database.
 
-La estructura implementada constituye una base sólida para continuar desarrollando el proyecto, agregando nuevas características, mejorando la experiencia del usuario y ampliando las capacidades del sistema.
+## Author
+
+**Tiffany Benitez**
+
+GitHub: [@Tiffany349](https://github.com/Tiffany349)
